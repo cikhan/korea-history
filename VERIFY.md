@@ -37,3 +37,12 @@
 | 30 | 최태성 초등TV | 최태성 초등TV | 34분 24초 | 200 | [[초등별개념1] 22강 민주주의와 경제의 발전, 통일을 위한 노력｜초등 한국사능력검정시험](https://www.youtube.com/watch?v=Sd3xTzwMFao) |
 | 31 | 최태성 초등TV | 최태성 초등TV | 4분 11초 | 200 | [[3권] 8주 2일 : 5·18 민주화 운동과 6월 민주 항쟁으로 어떤 변화가 나타났을까? ｜ 초등★하루한장 한국사](https://www.youtube.com/watch?v=VGZtWI4zmAc) |
 | 32 | 최태성 초등TV | 최태성 초등TV | 4분 07초 | 200 | [[3권] 8주 3일 : 우리나라의 경제는 어떻게 발전하였을까? ｜ 초등★하루한장 한국사](https://www.youtube.com/watch?v=1wB5BA-aGCc) |
+
+## 8. 하단 상호 링크 통일 (2026-12-29)
+- 화면 맨 아래 `<footer class="foot wrap">` 안 `.foot-box`(안내) 아래에 공통 `site-footer` 추가: `함께 보면 좋아요` + 이 사이트를 뺀 나머지 4개 프린트 사이트 칩 링크(새 창 · `rel="noopener"`), 자기 자신 링크 0개.
+- 인쇄 숨김: `@media print { .site-footer { display: none !important; } }` (기존 인쇄에서 `.app` 통째로 숨김 + 명시 규칙 추가).
+- 라이브 검증(Playwright, https://cikhan.github.io/korea-history/):
+  - 1280×800 · 390×844 모두 하단 링크 4개 href 정확 일치 · 자기 링크 0 · 가로 넘침 0 · 콘솔 에러 0
+  - 390px에서도 `.site-footer` 칩이 줄바꿈만 하고 화면 밖으로 넘치지 않음(칩 2줄)
+  - 인쇄 미디어에서 `.site-footer` display `none`; A4 PDF 6쪽(변경 전과 동일, 594.96×841.92pt)
+- 커밋 `f97225b6b6b1fa1b43f3e2c9cdc89cf170d19464` · 라이브 HTML SHA-256 `2911a22077cfcb19241644905158fc51f1e9381d88135fc292890bc91a3cee22` = 로컬 `drafts/korea-history/index.html`과 동일 · HTTP 200
